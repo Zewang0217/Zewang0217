@@ -31,7 +31,11 @@
 
 </details>
 
-<!-- PUBLIC_READING_LINK -->
+## 每日四篇 · Daily Reads
+
+从公开 RSS 里挑四篇：工程架构、系统设计、工程管理、产品与 Agent，各一篇。
+
+[读最新一期](https://zewang0217.github.io/daily-reads/) · [订阅 RSS](https://zewang0217.github.io/daily-reads/feed.xml)
 
 ## GitHub 活跃度
 
