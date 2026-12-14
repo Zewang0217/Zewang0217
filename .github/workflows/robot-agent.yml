@@ -1,52 +1,40 @@
-name: Robot-Agent
+name: Reading Pick & Profile Stats
 
-# A small LLM agent that rewrites its own pose + one-liner on the profile.
 on:
   schedule:
-    - cron: "17 */4 * * *"   # every 4 hours (UTC)
+    - cron: "17 */4 * * *"
   workflow_dispatch:
 
 permissions:
   contents: write
+
+concurrency:
+  group: profile-refresh
+  cancel-in-progress: false
 
 jobs:
   update:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Render the lantern
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-          LLM_BASE_URL: ${{ secrets.LLM_BASE_URL }}
-          LLM_MODEL: ${{ secrets.LLM_MODEL }}
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GH_USERNAME: ${{ github.repository_owner }}
+      - name: Pick an article from the public Daily Reads feed
+        continue-on-error: true
         run: python -B assets/update_bot.py
-
-      # Self-hosted contribution card. continue-on-error: a GitHub API hiccup
-      # must not cost the robot update - the committed SVG simply stays stale
-      # (its "updated <timestamp>" line makes that visible).
-      - name: Render stats card
+      - name: Render contribution card
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USERNAME: ${{ github.repository_owner }}
-        run: python assets/stats.py
-
-      - name: Commit & Push
+        run: python -B assets/stats.py
+      - name: Commit and push
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add README.md assets/robot.svg assets/robot-light.svg assets/robot-static-dark.svg assets/robot-static-light.svg assets/stats-dark.svg assets/stats-light.svg
-          if git diff --cached --quiet; then
-            echo "no changes"
-          else
-            git commit -m "chore(profile): self-update robot + stats"
+          git add README.md assets/stats-dark.svg assets/stats-light.svg
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(profile): refresh reading pick and stats"
             git push
           fi
