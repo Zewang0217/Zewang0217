@@ -7,7 +7,7 @@
 我是 Zewang，华东师大软件工程在读，喜欢架构设计和有意思的抽象。
 
 - **在研究** Agent 怎么记住经验，以及怎么测试它有没有按 Skill 的约定行事。
-- **在做** [街溜子](https://github.com/Zewang0217/cyber-stray)，一只会自己发现有趣的东西、但不总打扰你的数字宠物。
+- **在做** [街溜子](https://kleinbottle.top/)，一只会自己发现有趣的东西、但不总打扰你的数字宠物。
 
 [博客](https://zewang0217.github.io/) · [邮件](mailto:zewang0217@outlook.com)
 
