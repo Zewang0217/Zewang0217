@@ -1,94 +1,52 @@
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:5E81AC,50:88C0D0,100:8FBCBB&height=200&section=header&text=Zewang&fontSize=46&animation=fadeIn&fontAlignY=38&desc=Agent%20Architect%20%C2%B7%20Full-Stack%20Engineer&descAlignY=64&descSize=17&fontColor=ECEFF4">
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:5E81AC,50:81A1C1,100:8FBCBB&height=200&section=header&text=Zewang&fontSize=46&animation=fadeIn&fontAlignY=38&desc=Agent%20Architect%20%C2%B7%20Full-Stack%20Engineer&descAlignY=64&descSize=17&fontColor=2E3440">
-    <img src="https://capsule-render.vercel.app/api?type=waving&color=0:5E81AC,50:88C0D0,100:8FBCBB&height=200&section=header&text=Zewang&fontSize=46&animation=fadeIn&fontAlignY=38&desc=Agent%20Architect%20%C2%B7%20Full-Stack%20Engineer&descAlignY=64&descSize=17&fontColor=ECEFF4" alt="header" />
-  </picture>
-
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=88C0D0&center=true&vCenter=true&width=620&lines=%F0%9F%A4%96+Building+Agents+that+Think;%F0%9F%8C%90+Full-Stack+%C2%B7+Shanghai+%C2%B7+ECNU;%E2%9C%A8+Ship+%3E+Talk%2C+Code+%3E+Hype">
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=5E81AC&center=true&vCenter=true&width=620&lines=%F0%9F%A4%96+Building+Agents+that+Think;%F0%9F%8C%9C+Full-Stack+%C2%B7+Shanghai+%C2%B7+ECNU;%E2%9C%A8+Ship+%3E+Talk%2C+Code+%3E+Hype">
-    <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=600&size=20&pause=1200&color=88C0D0&center=true&vCenter=true&width=620&lines=%F0%9F%A4%96+Building+Agents+that+Think;%F0%9F%8C%90+Full-Stack+%C2%B7+Shanghai+%C2%B7+ECNU;%E2%9C%A8+Ship+%3E+Talk%2C+Code+%3E+Hype" alt="Typing SVG" />
-  </picture>
-</div>
-
-<br/>
-
-<div align="center">
-  <img src="https://komarev.com/ghpvc/?username=Zewang0217&label=Profile%20Views&color=5E81AC&style=flat-square" alt="Profile Views" />
-  <img src="https://img.shields.io/badge/Location-Shanghai-88C0D0?style=flat-square&logo=googlemaps&logoColor=white" />
-  <img src="https://img.shields.io/badge/Status-Building...-A3BE8C?style=flat-square&logo=statuspage&logoColor=white" />
-</div>
-
----
-
-## 🤖 Zewang 的小机器人
-
-> 一个住在我 profile 里的 LLM 小 agent。它会自己去看我最近的 commit，挑一个姿势，说一句话，然后回去睡觉——每 4 小时醒来一次。
-
-<div align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/robot.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/robot-light.svg">
-    <img src="assets/robot.svg" width="440" alt="Zewang's bot" />
-  </picture>
-</div>
-
-<!--BOT_META-->
-<p align="center"><sub>🤖 上次自主思考 · 2026-12-14 14:26 (UTC+8) · 状态: <code>coding</code></sub></p>
-<!--ENDBOT-->
-
-<details>
-<summary><sub>好奇它是怎么工作的？</sub></summary>
-
-&nbsp;&nbsp;一条 GitHub Action（<code>.github/workflows/robot-agent.yml</code>）定时把最近的公开活动喂给一个大模型，让它从 9 种动作里挑一个并写一句中文台词；<code>assets/robot.py</code> 再把它画成一张带 SMIL 微动画的 SVG。<b>没有 LLM key 也能跑</b>——会回退到一组手写的台词按时间自己挑姿势。深色/浅色主题下各有一套配色，GitHub 会自动切换。
-
-</details>
-
-<br/>
-
-
-## 📊 GitHub 活跃度
-
-<div align="center">
-
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats-eight-theta.vercel.app/api?username=Zewang0217&show_icons=true&theme=nord&hide_border=true&bg_color=2E3440&title_color=88C0D0&text_color=D8DEE9&icon_color=5E81AC&custom_title=Zewang's%20GitHub%20Stats">
-    <source media="(prefers-color-scheme: light)" srcset="https://github-readme-stats-eight-theta.vercel.app/api?username=Zewang0217&show_icons=true&theme=default&hide_border=true&bg_color=ECEFF4&title_color=5E81AC&text_color=2E3440&icon_color=81A1C1&custom_title=Zewang's%20GitHub%20Stats">
-    <img height="170" src="https://github-readme-stats-eight-theta.vercel.app/api?username=Zewang0217&show_icons=true&theme=nord&hide_border=true&bg_color=2E3440&title_color=88C0D0&text_color=D8DEE9&icon_color=5E81AC&custom_title=Zewang's%20GitHub%20Stats" alt="stats" />
+    <source media="(prefers-color-scheme: light)" srcset="assets/trailhead-light.svg">
+    <img src="assets/trailhead-dark.svg" width="800" alt="Zewang · Field Notes of a Wanderer · Agents, Systems, Play">
   </picture>
 </p>
 
-<br/>
+我喜欢看一个系统怎么长出来：Agent 怎么把话变成行动，架构怎么给变化留余地，以及软件能不能有一点好玩的性格。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
-  <img src="assets/stats-dark.svg" width="100%" alt="Contribution activity" />
-</picture>
+## 游荡灯 · Wanderer's Lantern
 
-</div>
+主页上的一只小探路员。它会换表情，也会在日志里留下点东西，有时只是一句没想完的话。
 
-<br/>
-
----
-
-## 📫 找到我
-
-<div align="center">
-
-[![Email](https://img.shields.io/badge/Email-zewang0217@outlook.com-5E81AC?style=flat-square&logo=gmail&logoColor=white)](mailto:zewang0217@outlook.com)
-[![Blog](https://img.shields.io/badge/Blog-zewang0217.github.io-88C0D0?style=flat-square&logo=githubpages&logoColor=white)](https://zewang0217.github.io/)
-
-</div>
-
-<br/>
-
-<div align="center">
+<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:8FBCBB,50:88C0D0,100:5E81AC&height=120&section=footer&fontSize=24&fontColor=ECEFF4&animation=fadeIn">
-    <source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=waving&color=0:8FBCBB,50:81A1C1,100:5E81AC&height=120&section=footer&fontSize=24&fontColor=2E3440&animation=fadeIn">
-    <img src="https://capsule-render.vercel.app/api?type=waving&color=0:8FBCBB,50:88C0D0,100:5E81AC&height=120&section=footer&fontSize=24&fontColor=ECEFF4&animation=fadeIn" alt="footer" />
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: light)" srcset="assets/robot-static-light.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/robot-static-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="assets/robot-light.svg">
+    <img src="assets/robot.svg" width="800" alt="Wanderer's Lantern，悬浮在等高线上的纸灯机器人">
   </picture>
-</div>
+</p>
+
+<!--BOT_META-->
+<p align="center">「我把问题倒过来放，发现底下还有一行字。」<br><sub>游荡日志 · 2026-12-14 22:30 (UTC+8)</sub></p>
+<!--ENDBOT-->
+
+<details>
+<summary>它怎么换表情？</summary>
+
+现有 GitHub Action 每 4 小时尝试更新。它只从近期公开活动中提取事件类别来挑表情；没有活动或模型不可用时，用本地短句。画面直接从仓库里的 SVG 加载，不需要浏览器脚本。
+
+</details>
+
+<!-- PUBLIC_READING_LINK -->
+
+## GitHub 活跃度
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/stats-light.svg">
+    <img src="assets/stats-dark.svg" width="800" alt="GitHub 贡献热力图与最近活动汇总">
+  </picture>
+</p>
+
+[查看 GitHub 原生活动](https://github.com/Zewang0217?tab=overview#contribution-activity) · [博客](https://zewang0217.github.io/) · [Email](mailto:zewang0217@outlook.com)
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="assets/trail-end-light.svg">
+    <img src="assets/trail-end-dark.svg" width="800" alt="">
+  </picture>
+</p>

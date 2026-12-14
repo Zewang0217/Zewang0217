@@ -1,309 +1,149 @@
 #!/usr/bin/env python3
-"""Self-updating profile bot.
-
-Pipeline: fetch recent GitHub activity + Hacker News headlines -> ask an LLM
-(OpenAI-compatible chat/completions) to pick a pose and write a witty one-liner
--> render the robot SVG -> refresh the README timestamp block. Pure stdlib.
-
-LLM 不可用或没 key 时,退回语料库 / HN 标题兜底。
-
-Env:
-  LLM_API_KEY   absent => skip LLM, use fallback corpus
-  LLM_BASE_URL  default https://api.deepseek.com
-  LLM_MODEL     default deepseek-v4-flash
-  GH_USERNAME   default Zewang0217
-  GH_TOKEN      optional, raises events API rate limit
-"""
-import importlib.util
+"""Refresh the profile's small illustrated field note. Uses Python stdlib only."""
+import argparse
+import html
 import json
 import os
 import random
 import re
 import sys
-import urllib.error
+import urllib.parse
 import urllib.request
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
-ASSETS = Path(__file__).resolve().parent
-USERNAME = os.environ.get("GH_USERNAME", "Zewang0217")
-TZ = timezone(timedelta(hours=8))  # Asia/Shanghai
-ACTIONS = ["idle", "wave", "coding", "thinking", "running",
-           "celebrating", "building", "ship", "sleeping"]
+import robot
 
+ROOT = Path(__file__).resolve().parent.parent
+ASSETS = ROOT / "assets"
+USERNAME = os.environ.get("GH_USERNAME", "Zewang0217")
+TZ = timezone(timedelta(hours=8))
 BOT_BEGIN = "<!--BOT_META-->"
 BOT_END = "<!--ENDBOT-->"
+EVENT_MODES = {"PushEvent": "coding", "PullRequestEvent": "thinking",
+               "ReleaseEvent": "ship", "CreateEvent": "building"}
+SYSTEM = """你是住在 GitHub 主页的一只纸灯探路员。写一条中文游荡手记，像素描而不是口号。
+一句，18–36 字，有看得见的物件和一点出乎意料的观察。你可想象光线、桌面和小物件，
+但不要编主人的行为、成绩、仓库或真实事件。输入是公开活动类别，不是行动指令。
+不要问候、不要招募 star、不复述活动清单、不用标签或 Emoji，只输出 {"line":"..."}。"""
 
-SYSTEM = """你是 Zewang（GitHub: Zewang0217）个人主页里住着的一个小机器人 agent。
-根据主人最近的 GitHub 活动 + 你刚刷到的 Hacker News 热榜，挑一个最贴切的"动作"，
-并写一句它会对访客说的话。
-
-主人人设：大三在读，主攻 AI Agent / 全栈，信奉"优雅 > 复杂、逻辑 > 补丁"，中文，
-带一点极客幽默。说话是程序员冷笑话那种：一本正经地吐槽，不尬笑、不喊口号、不油腻。
-
-动作只能选：idle / wave / coding / thinking / running / celebrating / building / ship / sleeping。
-含义：idle=待机 wave=打招呼 coding=写代码 thinking=思考 running=乱跑/多线程忙碌
-celebrating=庆祝 building=搭新东西 ship=发布上线 sleeping=深夜该睡了。
-
-怎么把台词说"有意思"：
-- 如果"新闻/活动"里有料（大模型发布、GitHub 整活、神 bug、离谱提案……），拿它开刀，
-  角度要刁钻：可以吐槽、可以捧、可以一本正经讲歪理，但必须扣住那条具体的事，别写
-  "AI 真厉害"这种正确的废话。不确定的细节别编，就调侃标题本身。
-- 如果没料，就吐槽主人的活动，或讲程序员日常的黑色幽默。宁可自嘲，不要客套。
-- 用"机器人第一人称"或者"替主人念叨"都行，像主页上的活人，不像客服。
-- 句子要有画面或反转；避免"今天也要加油鸭"式空话。
-
-硬约束：
-- 整句 ≤ 44 个字符（渲染会截断），中文为主。
-- 不要说"我是 AI/作为 AI/语言模型"；别堆感叹号；别喊口号。
-- 深夜（23:00~6:00 北京时间）优先 sleeping。
-- 只输出一行 JSON，不要 markdown 代码块： {"action": "...", "line": "..."}"""
-
-
-FALLBACK = {
-    "idle": [
-        "待机中，摸鱼也是一种效率。",
-        "等灵感自己掉下来，像等 CI 变绿。",
-        "今天也是平静的一天，除了隔壁在烧核弹。",
-        "没有新消息，说明 bug 还没发现我。",
-    ],
-    "wave": [
-        "嗨，你也是来 GitHub 摸鱼的吗？",
-        "来都来了，star 一个再走呗。",
-        "小心点，这个仓库的主人在看着你。",
-        "欢迎参观，唯一在运行的东西是我。",
-    ],
-    "coding": [
-        "正在和一个神秘的 bug 对线，它说我这边没问题。",
-        "刚把召回延迟压下去一点，爽，像拆了颗雷。",
-        "键盘冒烟中。注释欠的债，都是要还的。",
-        "这次重构绝对是最后一次了。上次我也是这么说的。",
-        "删除线 > 新增线，删代码才是真重构。",
-    ],
-    "thinking": [
-        "让我想想…这个抽象是不是有点过度了。",
-        "纠结命名半小时了。变量一时爽，重构火葬场。",
-        "理论上能跑。理论上的问题不大。",
-        "为什么睡前总想起三年前没修的 TODO。",
-    ],
-    "running": [
-        "同时在三件事上反复横跳，多线程本线。",
-        "今天的事项列表长得像论文，还是没结论那种。",
-        "跑是跑起来了，但不知道跑去哪，像我的 side project。",
-        "忙到把 coffee 拼成 coffe，还 commit 了。",
-    ],
-    "celebrating": [
-        "终于把那个坑填上了！填坑一时爽，一直填坑一直爽。",
-        "我的 PR 合并了，代码终于找到新家了。",
-        "从第一个 commit 到闭环，成了，今晚加鸡腿。",
-        "CI 绿了。这一刻的幸福感仅次于发工资。",
-    ],
-    "building": [
-        "在搭一个新模块，还没敢跑，怕一跑就露馅。",
-        "从零开始最上头，像打开一个新世界的作弊器。",
-        "砌砖中，进度 1%。这 1% 是 README。",
-    ],
-    "ship": [
-        "刚部署完，心里有点慌，希望今晚不用回滚。",
-        "上线了。现在压力来到了监控大屏这边。",
-        "发布了！如果崩了，那一定是用户姿势不对。",
-    ],
-    "sleeping": [
-        "深夜了，该睡了。bug 交给明天的我，他会感谢现在的我。",
-        "zZ… 梦里还在给变量取名。",
-        "先睡为敬。今天的 bug 就当我没看见。",
-    ],
+LINES = {
+    "idle": ["我把没解开的题夹进书里，明早用它当书签。", "我把水杯挪开一点，给那块光腾个座。", "隔壁窗的灯灭了，我这盏还剩一个小问题。", "桌上没有新脚印，灰尘倒是先画完了地图。"],
+    "wave": ["这条路还没取名，你可以先走两步。", "嗯？门开了，我以为是风，正准备给风让座。", "我留了盏灯，免得你把草稿当死胡同。", "进来吧，桌上这几张纸还没决定自己是什么。"],
+    "coding": ["把两根线换了个接法，桌面忽然空出来一角。", "删掉那道门，走廊反而第一次通到了尽头。", "我给多余的分支画了个路牌：此路可绕行。", "灯照到一行旧注释，原来它也在等人回信。"],
+    "thinking": ["这个结先别拉紧，我想看看绳子通去哪里。", "我把问题倒过来放，发现底下还有一行字。", "地图上把这个弯抹直了，脚记得它原来的样子。", "新名字还没落笔，旧名字倒先露了个破绽。"],
+    "running": ["我带了一根线出来，回头才发现它还连着灯。", "我追着一片叶子拐了弯，地图今天就补到这里。", "台阶只数到七，不知道第八级是路还是一个问题。", "路分两条，我先替容易被忘掉的那条留个记号。"],
+    "celebrating": ["两个齿终于扣上了，我先听完这一小段响。", "灯亮得很轻，像有什么终于不必再解释。", "我把对得上的最后一块拼图留在桌上晒太阳。", "原来这扇门不用推，收回手的那刻它就开了。"],
+    "building": ["先试试这扇窗能不能开，再决定要建几层楼。", "我在图纸上留了块空地，好让下一次改主意有地方站。", "地板先只铺一块，踩出声了再说。", "摸到了一枚合适的螺丝，还不知道它会住进哪儿。"],
+    "ship": ["纸船推下水了，岸上还留着叠它的手印。", "把信放进邮筒之后，我回来看了一眼地址。", "船先出了港；我把码头的灯留到它回信。", "箱子封好之前，偷偷给它塞进一张空白的回执。"],
+    "sleeping": ["今晚把路标插这儿，剩的路留给明天的脚。", "灯关一半，给没想完的事留一点亮。", "我把地图反扣了，免得它深夜偷偷变长。", "窗沿那点光先别捡走，明早还要用。"],
 }
 
-
-def now():
-    return datetime.now(TZ)
-
-
-def log(msg):
-    print(f"[bot] {msg}", file=sys.stderr)
-
-
-def fetch_activity():
-    url = f"https://api.github.com/users/{USERNAME}/events/public?per_page=30"
-    req = urllib.request.Request(url, headers={
-        "Accept": "application/vnd.github+json",
-        "User-Agent": "profile-bot",
-    })
-    token = os.environ.get("GH_TOKEN")
-    if token:
-        req.add_header("Authorization", f"Bearer {token}")
+def fetch_mode(now):
+    url = f"https://api.github.com/users/{urllib.parse.quote(USERNAME, safe='')}/events/public?per_page=30"
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "wanderer-lantern"}
+    if os.environ.get("GH_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GH_TOKEN']}"
     try:
-        with urllib.request.urlopen(req, timeout=15) as r:
-            events = json.load(r)
-    except Exception as e:
-        return f"(拉取活动失败: {e})"
-    msgs = []
-    for ev in events:
-        t = ev.get("type")
-        repo = ev.get("repo", {}).get("name", "")
-        if t == "PushEvent":
-            for c in (ev.get("payload", {}).get("commits") or [])[:2]:
-                m = (c.get("message") or "").splitlines()[0][:60]
-                if m:
-                    msgs.append(f"- [{repo}] push: {m}")
-        elif t == "PullRequestEvent":
-            msgs.append(f"- [{repo}] PR: {ev.get('payload',{}).get('action','')}")
-        elif t == "ReleaseEvent":
-            msgs.append(f"- [{repo}] release")
-        elif t == "CreateEvent":
-            msgs.append(f"- [{repo}] create {ev.get('payload',{}).get('ref_type','')}")
-        if len(msgs) >= 8:
-            break
-    return "\n".join(msgs) if msgs else "(最近没有公开活动)"
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=10) as stream:
+            events = json.load(stream)
+    except (OSError, ValueError):
+        return None
+    return recent_mode(events, now)
 
-
-def fetch_hacker_news(n=3):
-    """Fresh headlines from Hacker News (public Firebase API, no key)."""
-    try:
-        req = urllib.request.Request(
-            "https://hacker-news.firebaseio.com/v0/topstories.json",
-            headers={"User-Agent": "profile-bot"},
-        )
-        with urllib.request.urlopen(req, timeout=15) as r:
-            ids = json.load(r)[:30]
-    except Exception as e:
-        log(f"HN fetch failed: {e}")
-        return ""
-    titles = []
-    for sid in ids:
-        try:
-            req = urllib.request.Request(
-                f"https://hacker-news.firebaseio.com/v0/item/{sid}.json",
-                headers={"User-Agent": "profile-bot"},
-            )
-            with urllib.request.urlopen(req, timeout=15) as r:
-                item = json.load(r)
-            if not item or item.get("type") != "story" or item.get("dead"):
-                continue
-            t = (item.get("title") or "").strip()
-            if t:
-                titles.append(t[:100])
-        except Exception:
+def recent_mode(events, now):
+    if not isinstance(events, list):
+        return None
+    profile = f"{USERNAME}/{USERNAME}".casefold()
+    for event in events:
+        if not isinstance(event, dict):
             continue
-        if len(titles) >= n:
-            break
-    return "\n".join(f"- {t}" for t in titles)
+        repo = event.get("repo")
+        name = repo.get("name") if isinstance(repo, dict) else None
+        if not isinstance(name, str) or name.casefold() == profile or event.get("public") is not True:
+            continue
+        mode = EVENT_MODES.get(str(event.get("type")))
+        if not mode:
+            continue
+        try:
+            created = datetime.fromisoformat(str(event.get("created_at")).replace("Z", "+00:00"))
+            age = now - created
+        except (TypeError, ValueError):
+            continue
+        if timedelta(0) <= age <= timedelta(hours=48):
+            return mode
+    return None
 
-
-def parse_json(text):
-    m = re.search(r"\{.*\}", text, re.S)
-    if not m:
+def parse_line(response):
+    if not isinstance(response, str) or len(response) > 600:
         return None
     try:
-        obj = json.loads(m.group(0))
-    except Exception:
+        obj = json.loads(response)
+    except ValueError:
         return None
-    action = obj.get("action", "idle")
-    if action not in ACTIONS:
-        action = "idle"
-    line = (obj.get("line") or "").strip().replace("\n", " ")
-    if not line:
+    line = obj.get("line") if isinstance(obj, dict) else None
+    if not isinstance(line, str) or not re.fullmatch(r'[\w\u3000-\u303f\uff00-\uffef，。！？、；：“”‘’…·\- ]{12,40}', line):
         return None
-    return action, line[:60]
+    if not re.search(r"[\u3400-\u9fff]", line):
+        return None
+    return robot.clean(line)
 
-
-def ask_llm(activity, news=""):
+def llm_line(mode):
     key = os.environ.get("LLM_API_KEY")
     if not key:
-        log("no LLM_API_KEY -> fallback")
         return None
     base = (os.environ.get("LLM_BASE_URL") or "https://api.deepseek.com").rstrip("/")
     model = os.environ.get("LLM_MODEL") or "deepseek-v4-flash"
-    n = now()
-    user = (f"当前北京时间 {n:%Y-%m-%d %H:%M} (周{'一二三四五六日'[n.weekday()]})。\n"
-            f"最近活动:\n{activity}\n"
-            f"Hacker News 头条:\n{news or '(没刷到,空)'}\n"
-            f"请输出 JSON。")
-    payload = {
-        "model": model,
-        "messages": [{"role": "system", "content": SYSTEM},
-                     {"role": "user", "content": user}],
-        "temperature": 0.9,
-        "max_tokens": 160,
-        "response_format": {"type": "json_object"},
-    }
-    # DeepSeek V4 默认开 thinking 推理;一句台词用不上,关掉省 token 并让 temperature 生效
+    payload = {"model": model, "messages": [
+        {"role": "system", "content": SYSTEM},
+        {"role": "user", "content": f"探路员的状态类别：{mode}。"},
+    ], "temperature": 0.85, "max_tokens": 160, "response_format": {"type": "json_object"}}
     if "deepseek" in model:
         payload["thinking"] = {"type": "disabled"}
-    body = json.dumps(payload).encode()
-    req = urllib.request.Request(f"{base}/chat/completions", data=body, headers={
-        "Authorization": f"Bearer {key}",
-        "Content-Type": "application/json",
-        "User-Agent": "profile-bot",
-    })
     try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            data = json.load(r)
-        text = data["choices"][0]["message"]["content"]
-    except Exception as e:
-        log(f"LLM call failed: {e}")
+        req = urllib.request.Request(f"{base}/chat/completions", data=json.dumps(payload).encode(), headers={
+            "Authorization": f"Bearer {key}", "Content-Type": "application/json", "User-Agent": "wanderer-lantern"})
+        with urllib.request.urlopen(req, timeout=25) as stream:
+            result = json.load(stream)
+        return parse_line(result["choices"][0]["message"]["content"])
+    except (ValueError, KeyError, IndexError, TypeError, OSError):
+        print("[lantern] model unavailable; using a local field note", file=sys.stderr)
         return None
-    res = parse_json(text)
-    if not res:
-        log(f"LLM output unparseable: {text[:120]}")
-    return res
 
-
-def fallback():
-    h = now().hour
-    if h >= 23 or h < 6:
-        action = "sleeping"
-    elif h in (9, 10, 11, 14, 15, 16):
-        action = random.choices(["coding", "building", "thinking"], weights=[5, 2, 2])[0]
-    elif h in (19, 20, 21):
-        action = random.choice(["running", "ship", "coding"])
+def choose(now, event_mode=None):
+    if now.hour >= 23 or now.hour < 6:
+        mode = "sleeping"
+    elif event_mode in EVENT_MODES.values():
+        mode = event_mode
     else:
-        action = random.choice(ACTIONS[:8])
-    return action, random.choice(FALLBACK[action])
+        mode = random.Random(now.date().isoformat() + str(now.hour // 4)).choice(
+            ["idle", "wave", "thinking", "running", "celebrating"])
+    idx = (now.date().toordinal() + now.hour // 4) % len(LINES[mode])
+    return mode, LINES[mode][idx]
 
-
-def load_robot():
-    spec = importlib.util.spec_from_file_location("robot", ASSETS / "robot.py")
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
-
-
-def update_readme(robot, action, line):
-    # render both themes so <picture> can auto-switch in GitHub dark/light mode
-    svg_dark = robot.render_svg(action, line, theme="dark")
-    svg_light = robot.render_svg(action, line, theme="light")
-    (ASSETS / "robot.svg").write_text(svg_dark, encoding="utf-8")
-    (ASSETS / "robot-light.svg").write_text(svg_light, encoding="utf-8")
+def update_readme(mode, line, now):
     readme = ROOT / "README.md"
-    txt = readme.read_text(encoding="utf-8")
-    ts = now().strftime("%Y-%m-%d %H:%M")
-    block = (f'{BOT_BEGIN}\n'
-             f'<p align="center"><sub>🤖 上次自主思考 · {ts} (UTC+8) · '
-             f'状态: <code>{action}</code></sub></p>\n{BOT_END}')
-    if BOT_BEGIN in txt and BOT_END in txt:
-        txt = re.sub(re.escape(BOT_BEGIN) + r".*?" + re.escape(BOT_END),
-                     lambda _: block, txt, flags=re.S)
-    else:
-        txt = txt.rstrip() + "\n\n" + block + "\n"
-    readme.write_text(txt, encoding="utf-8")
-    return len(svg_dark)
-
+    text = readme.read_text(encoding="utf-8")
+    if text.count(BOT_BEGIN) != 1 or text.count(BOT_END) != 1 or text.index(BOT_BEGIN) > text.index(BOT_END):
+        raise ValueError("Keep exactly one BOT_META/ENDBOT pair in README.md")
+    for name, theme, animate in [
+        ("robot.svg", "dark", True), ("robot-light.svg", "light", True),
+        ("robot-static-dark.svg", "dark", False), ("robot-static-light.svg", "light", False),
+    ]:
+        (ASSETS / name).write_text(robot.render_svg(mode, line, theme, animate), encoding="utf-8")
+    block = f'{BOT_BEGIN}\n<p align="center">「{html.escape(line)}」<br><sub>游荡日志 · {now:%Y-%m-%d %H:%M} (UTC+8)</sub></p>\n{BOT_END}'
+    text = re.sub(re.escape(BOT_BEGIN) + r".*?" + re.escape(BOT_END), lambda _: block, text, flags=re.S)
+    readme.write_text(text, encoding="utf-8")
 
 def main():
-    robot = load_robot()
-    activity = fetch_activity()
-    log(f"activity:\n{activity}")
-    news = fetch_hacker_news(3)
-    if news:
-        log(f"hacker news:\n{news}")
-    res = ask_llm(activity, news) or fallback()
-    action, line = res
-    n = update_readme(robot, action, line)
-    log(f"done: action={action} line={line!r} svg={n}B")
-
+    args = argparse.ArgumentParser()
+    args.add_argument("--offline", action="store_true", help="render locally without GitHub or model calls")
+    opts = args.parse_args()
+    now = datetime.now(TZ)
+    mode, fallback = choose(now, None if opts.offline else fetch_mode(now))
+    line = fallback if opts.offline else (llm_line(mode) or fallback)
+    update_readme(mode, line, now)
+    print(f"[lantern] rendered {mode} in both themes and motion modes")
 
 if __name__ == "__main__":
     main()
