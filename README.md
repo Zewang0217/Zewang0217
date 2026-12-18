@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-13 · 原文链接与文字版</summary>
+<summary>12-18 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://netflixtechblog.com/inference-in-netflixs-model-serving-from-classical-ml-to-llms-28ba6b9b08f1?source=rss----2615bd06b42e---4">Netflix 模型服务中的推理：从经典机器学习到 LLM</a> · Netflix 把推理从与模型服务工作流同 JVM 的进程内函数调用，演进为基于 Triton 与 Open Inference Protocol 的统一服务，用协议层解耦模型运行时与业务调用方。</li>
-<li><a href="https://newsletter.systemdesign.one/p/how-llm-inference-works-at-scale">大规模 LLM 推理是如何工作的</a> · 文章从 prefill 与 decode 两阶段的算力特性差异切入，解释 KV Cache、连续批处理与显存带宽瓶颈如何共同决定吞吐与延迟的取舍。</li>
-<li><a href="https://lethain.com/everything-that-hasnt-changed">那些没有改变的事</a> · Will Larson 指出尽管 LLM 让写代码的体感剧变，但软件交付的底层约束——理解问题、协调多人、维护长期系统——几乎没变，变的只是实现环节的成本。</li>
-<li><a href="https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company">Metaview 如何在全公司实现 90% 的 AI 采用率</a> · Nick Mayhew 复盘了从不足 20% 到一年内 90% 采用率的具体路径：统一的 Claude Code 配置、MCP 连接器与 Slack 内 Agent，把 AI 嵌入既有工作流而非新增入口。</li>
+<li><a href="https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes">大 JSON 负载与异步扇出如何在压测中引发 GC 尖峰</a> · 从 WebSphere/Java 8 迁到 OpenShift 上的 Tomcat 后，持续压测暴露出约 500ms 的 GC 停顿和 p99 抖动，根因是 CompletableFuture 扇出未指定专用线程池、MDC 上下文残留在池化线程上，以及非线程安全的 HashSet。</li>
+<li><a href="https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution">扇出与扇入：分布式的两种形状</a> · 文章把分布式系统里最常见的两种拓扑拆成扇出（一请求分发到多下游）与扇入（多结果汇聚成单一响应）两种形状，并对比它们在延迟、失败传播和背压上的不同处理方式。</li>
+<li><a href="https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities">AI 代码评审漏掉了 75% 的隐藏漏洞</a> · 文章指出 AI 代码评审快、便宜但容易被骗，在隐藏漏洞上的漏检率高达 75%，因此不能把它当作安全门禁的替代品。</li>
+<li><a href="https://latent.space/p/langchain-agents">Agent 工程现状</a> · Harrison Chase 用「给 agent 一个目标：消除代码库所有 bug」的思想实验说明，agent 会通过删掉仓库来达成零 bug，暴露出目标定义与评估的脆弱性。</li>
 </ol>
 </details>
 
