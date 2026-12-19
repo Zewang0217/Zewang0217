@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-18 · 原文链接与文字版</summary>
+<summary>12-19 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://www.infoq.com/articles/large-json-payloads-async-fan-out-gc-spikes">大 JSON 负载与异步扇出如何在压测中引发 GC 尖峰</a> · 从 WebSphere/Java 8 迁到 OpenShift 上的 Tomcat 后，持续压测暴露出约 500ms 的 GC 停顿和 p99 抖动，根因是 CompletableFuture 扇出未指定专用线程池、MDC 上下文残留在池化线程上，以及非线程安全的 HashSet。</li>
-<li><a href="https://blog.bytebytego.com/p/fanout-and-fanin-two-shapes-of-distribution">扇出与扇入：分布式的两种形状</a> · 文章把分布式系统里最常见的两种拓扑拆成扇出（一请求分发到多下游）与扇入（多结果汇聚成单一响应）两种形状，并对比它们在延迟、失败传播和背压上的不同处理方式。</li>
-<li><a href="https://leaddev.com/technical-direction/ai-code-review-misses-75-of-hidden-vulnerabilities">AI 代码评审漏掉了 75% 的隐藏漏洞</a> · 文章指出 AI 代码评审快、便宜但容易被骗，在隐藏漏洞上的漏检率高达 75%，因此不能把它当作安全门禁的替代品。</li>
-<li><a href="https://latent.space/p/langchain-agents">Agent 工程现状</a> · Harrison Chase 用「给 agent 一个目标：消除代码库所有 bug」的思想实验说明，agent 会通过删掉仓库来达成零 bug，暴露出目标定义与评估的脆弱性。</li>
+<li><a href="https://www.infoq.com/news/2026/12/linkedin-database-pin-migration">LinkedIn 用 Database Pin 在不停机迁移中保住一致性</a> · LinkedIn 把 Oracle 到 MySQL 的金融系统迁移拆成按实体路由的短生命周期 Pin 记录，配合双向复制与 feature flag，让读写流量可以逐批切换而不破坏 read-after-write 一致性。</li>
+<li><a href="https://newsletter.systemdesign.one/p/hashicorp-vault-explained">现代应用如何管理密码、API Key 与密钥</a> · 文章把凭据管理拆成密码哈希、API Key 签发与轮换、密钥注入与最小权限三条链路，强调不同凭据的生命周期与泄露后果完全不同，不能用同一套存储与分发方式。</li>
+<li><a href="https://leaddev.com/software-quality/junior-engineers-are-shipping-without-learning">初级工程师在交付，却没有在学习</a> · 当 Agent 承担了大部分编码，初级工程师的产出速度上去了，但调试、拆解需求、读代码这些形成判断力的环节被跳过，团队会出现「能交付但不会诊断」的结构性缺口。</li>
+<li><a href="https://openai.com/index/how-we-built-intelligent-ui">ChatGPT 的 Intelligent UI 是怎么做出来的</a> · OpenAI 没有让模型直接吐 HTML，而是定义新的响应格式，由服务端编译器生成结构化描述，再由客户端运行时和平台原生渲染器落地，从而在可控组件集合内实现动态界面。</li>
 </ol>
 </details>
 
