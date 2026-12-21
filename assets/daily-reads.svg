@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
-<title id="title">每日四篇 · 2026-12-20</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
+<title id="title">每日四篇 · 2026-12-21</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
 <rect x="1" y="1" width="798" height="518" rx="12" fill="#2E3440" stroke="#4C566A"/>
 <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <g transform="translate(30 23)" fill="none" stroke="#88C0D0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 1v4m-3 0h6l5 5v6l-5 4h-6l-5-4v-6zM10 11v2m6-2v2m-4 3h2"/></g>
 <text x="62" y="42" font-size="20" font-weight="650" fill="#88C0D0">Daily Reads</text>
-<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-20</text>
+<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-21</text>
 <path d="M30 60H770" stroke="#4C566A"/>
 <text x="34" y="86" font-size="15" fill="#88C0D0">01 · 工程架构</text>
-<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">Netflix 用语义 ID 做生成式推荐</text>
-<text x="34" y="136" font-size="18" fill="#D8DEE9">Netflix 把新剧的简介、演员等元数据编码成 Semantic IDs，让生成式推荐模型</text>
-<text x="34" y="159" font-size="18" fill="#D8DEE9">在几乎没有观看历史时也能找到目标受众，而不是依赖协同过滤的冷启动信号。</text>
+<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">Kiro Crew 如何让软件工厂每周稳定合并 1000 个 PR</text>
+<text x="34" y="136" font-size="18" fill="#D8DEE9">三名全职工程师用编码 Agent 工作区在七天内合并了 1000 个 PR，文章重点复盘</text>
+<text x="34" y="159" font-size="18" fill="#D8DEE9">了维持这一吞吐量所需的控制机制，而非速度本身。</text>
 <path d="M30 172H770" stroke="#4C566A"/>
 <text x="34" y="198" font-size="15" fill="#88C0D0">02 · 系统设计</text>
-<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">Uber 如何每月评估百万次 Agentic Skill 调用</text>
-<text x="34" y="248" font-size="18" fill="#D8DEE9">Uber 为 AI agent 的 skill 调用建立了每月百万量级的评估体系，把 skill 当</text>
-<text x="34" y="271" font-size="18" fill="#D8DEE9">作需要持续验证的接口而非一次性提示词。</text>
+<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">OpenAI 如何搭建 ChatGPT 广告系统：对话式广告架构入门</text>
+<text x="34" y="248" font-size="18" fill="#D8DEE9">文章通过与两位 OpenAI 技术人员的对话，拆解了在对话流中插入广告所需的系统</text>
+<text x="34" y="271" font-size="18" fill="#D8DEE9">分层：从广告候选召回、相关性排序到与生成内容的融合与展示约束。</text>
 <path d="M30 284H770" stroke="#4C566A"/>
 <text x="34" y="310" font-size="15" fill="#88C0D0">03 · 工程管理</text>
-<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">AI 让烂代码看起来很好</text>
-<text x="34" y="360" font-size="18" fill="#D8DEE9">AI 生成的代码在表面可读性和注释完整度上往往优于人工代码，导致 code</text>
-<text x="34" y="383" font-size="18" fill="#D8DEE9">review 的注意力被「看起来对」的假象吸走，真正的逻辑缺陷和边界问题反而漏检…</text>
+<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">2026 年，工程绩效评估变了吗？</text>
+<text x="34" y="360" font-size="18" fill="#D8DEE9">Will Larson 从一位初级工程师的提问出发，讨论在 AI 承担越来越多编码工作</text>
+<text x="34" y="383" font-size="18" fill="#D8DEE9">时，如何培养独立技术判断力这一评估维度。</text>
 <path d="M30 396H770" stroke="#4C566A"/>
 <text x="34" y="422" font-size="15" fill="#88C0D0">04 · 产品与 Agent</text>
-<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">AI 设计工具先给复杂，设计师要做减法</text>
-<text x="34" y="472" font-size="18" fill="#D8DEE9">与从 MVP 逐步加功能的传统路径相反，AI 设计工具一上来就生成大而全的复杂</text>
-<text x="34" y="495" font-size="18" fill="#D8DEE9">方案，设计师的核心工作从「决定做什么」变成「决定删掉什么」。</text>
+<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">保持人在回路：量化人类对 Agent 主导 AI 研究的监督</text>
+<text x="34" y="472" font-size="18" fill="#D8DEE9">OpenAI 用 Codex 设计实验时的决策记录作为观测对象，统计研究人员能识别出</text>
+<text x="34" y="495" font-size="18" fill="#D8DEE9">这些决策的比例，从而把「人类监督」从口号变成可度量的指标。</text>
 </g></svg>
