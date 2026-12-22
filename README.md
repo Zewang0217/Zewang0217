@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-21 · 原文链接与文字版</summary>
+<summary>12-22 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://www.infoq.com/news/2026/12/kiro-crew-software-factory">Kiro Crew 如何让软件工厂每周稳定合并 1000 个 PR</a> · 三名全职工程师用编码 Agent 工作区在七天内合并了 1000 个 PR，文章重点复盘了维持这一吞吐量所需的控制机制，而非速度本身。</li>
-<li><a href="https://blog.bytebytego.com/p/how-openai-built-chatgpts-ad-stack">OpenAI 如何搭建 ChatGPT 广告系统：对话式广告架构入门</a> · 文章通过与两位 OpenAI 技术人员的对话，拆解了在对话流中插入广告所需的系统分层：从广告候选召回、相关性排序到与生成内容的融合与展示约束。</li>
-<li><a href="https://lethain.com/eval-eng-perf-2026">2026 年，工程绩效评估变了吗？</a> · Will Larson 从一位初级工程师的提问出发，讨论在 AI 承担越来越多编码工作时，如何培养独立技术判断力这一评估维度。</li>
-<li><a href="https://openai.com/index/human-oversight-of-ai-research">保持人在回路：量化人类对 Agent 主导 AI 研究的监督</a> · OpenAI 用 Codex 设计实验时的决策记录作为观测对象，统计研究人员能识别出这些决策的比例，从而把「人类监督」从口号变成可度量的指标。</li>
+<li><a href="https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse">Pinterest 重建 Guardian 滥用检测平台：索引列规模从 2 万降至 1 千</a> · Pinterest 把单体 Guardian 拆成分析、持续事件处理、历史回放三条独立执行路径，基于 StarRocks、Flink 与 Iceberg 重建，索引数据集列数从 2 万压缩到 1 千，特征发现查询降到亚秒级。</li>
+<li><a href="https://newsletter.systemdesign.one/p/10-ai-evaluation-concepts">10 个 AI 评估核心概念，讲清楚（10 Essential AI Evaluation Concepts Explained, Simply）</a> · 文章把前沿实验室评估模型的方式拆成评分细则、LLM 裁判、RAG 指标等十个可操作概念，强调评估本身是一套需要设计的系统而非事后抽查。</li>
+<li><a href="https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams">AI 提速正在耗尽工程团队的精力</a> · 文章指出 AI 让交付变快后，团队得到的不是更多休息而是更多工作，速度红利被直接转化为更高的吞吐预期。</li>
+<li><a href="https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator">Y Combinator 如何为 AI 重塑自己</a> · Jared Friedman 复盘 YC 的 AI 原生改造：AI 编程让创业公司在孵化期内就能做到 200 万美元 ARR，并判断下一个大市场是「为 Agent 而非为人构建产品」。</li>
 </ol>
 </details>
 
