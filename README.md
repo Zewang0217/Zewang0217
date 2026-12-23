@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-22 · 原文链接与文字版</summary>
+<summary>12-23 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://www.infoq.com/news/2026/12/pinterest-guardian-v2-abuse">Pinterest 重建 Guardian 滥用检测平台：索引列规模从 2 万降至 1 千</a> · Pinterest 把单体 Guardian 拆成分析、持续事件处理、历史回放三条独立执行路径，基于 StarRocks、Flink 与 Iceberg 重建，索引数据集列数从 2 万压缩到 1 千，特征发现查询降到亚秒级。</li>
-<li><a href="https://newsletter.systemdesign.one/p/10-ai-evaluation-concepts">10 个 AI 评估核心概念，讲清楚（10 Essential AI Evaluation Concepts Explained, Simply）</a> · 文章把前沿实验室评估模型的方式拆成评分细则、LLM 裁判、RAG 指标等十个可操作概念，强调评估本身是一套需要设计的系统而非事后抽查。</li>
-<li><a href="https://leaddev.com/leadership/ai-speed-is-burning-out-engineering-teams">AI 提速正在耗尽工程团队的精力</a> · 文章指出 AI 让交付变快后，团队得到的不是更多休息而是更多工作，速度红利被直接转化为更高的吞吐预期。</li>
-<li><a href="https://latent.space/p/how-y-combinator-reinvented-itself-for-ai-jared-friedman-y-combinator">Y Combinator 如何为 AI 重塑自己</a> · Jared Friedman 复盘 YC 的 AI 原生改造：AI 编程让创业公司在孵化期内就能做到 200 万美元 ARR，并判断下一个大市场是「为 Agent 而非为人构建产品」。</li>
+<li><a href="https://www.infoq.com/news/2026/12/ai-code-review">Anthropic 用结果驱动的策略扩展代码评审，回滚量减少三分之二</a> · Anthropic 在 PR 数量激增后构建了 Claude Approvals 策略引擎，按风险把变更路由给 0、1 或 2 名人工评审，并每日审计生产结果反哺策略。</li>
+<li><a href="https://blog.bytebytego.com/p/how-to-make-a-stronger-model-by-stitching">如何把多个模型拼接成一个更强的模型</a> · 文章拆解了模型集成与拼接的多种组合方式，说明如何用多个弱模型的分工与投票换取单模型的稳定性提升。</li>
+<li><a href="https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are">AI 让工程师看起来比实际更资深</a> · 文章指出 AI 工具让初级工程师能快速产出看似资深的代码与方案，传统以产出速度判断资历的评估方式因此失效。</li>
+<li><a href="https://simonwillison.net/2026/Dec/23/boris-cherny">Boris Cherny 谈 Claude Code：从 6 个月路线图到几乎全自动写码</a> · Claude Code 上线时 Claude 只写了 Anthropic 合并代码的低个位数百分比，十五个月后超过 80%，如今接近 100%，作者已一年多没手写代码。</li>
 </ol>
 </details>
 

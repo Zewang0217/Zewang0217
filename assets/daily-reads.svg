@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
-<title id="title">每日四篇 · 2026-12-22</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
+<title id="title">每日四篇 · 2026-12-23</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
 <rect x="1" y="1" width="798" height="518" rx="12" fill="#2E3440" stroke="#4C566A"/>
 <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <g transform="translate(30 23)" fill="none" stroke="#88C0D0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 1v4m-3 0h6l5 5v6l-5 4h-6l-5-4v-6zM10 11v2m6-2v2m-4 3h2"/></g>
 <text x="62" y="42" font-size="20" font-weight="650" fill="#88C0D0">Daily Reads</text>
-<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-22</text>
+<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-23</text>
 <path d="M30 60H770" stroke="#4C566A"/>
 <text x="34" y="86" font-size="15" fill="#88C0D0">01 · 工程架构</text>
-<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">Pinterest 重建 Guardian 滥用检测平台：索引列规模从 2 万降至 1…</text>
-<text x="34" y="136" font-size="18" fill="#D8DEE9">Pinterest 把单体 Guardian 拆成分析、持续事件处理、历史回放三条独立执行路</text>
-<text x="34" y="159" font-size="18" fill="#D8DEE9">径，基于 StarRocks、Flink 与 Iceberg 重建，索引数据集列数从 2 万压缩到…</text>
+<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">Anthropic 用结果驱动的策略扩展代码评审，回滚量减少三分之二</text>
+<text x="34" y="136" font-size="18" fill="#D8DEE9">Anthropic 在 PR 数量激增后构建了 Claude Approvals 策略引擎，按风险把变</text>
+<text x="34" y="159" font-size="18" fill="#D8DEE9">更路由给 0、1 或 2 名人工评审，并每日审计生产结果反哺策略。</text>
 <path d="M30 172H770" stroke="#4C566A"/>
 <text x="34" y="198" font-size="15" fill="#88C0D0">02 · 系统设计</text>
-<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">10 个 AI 评估核心概念，讲清楚（10 Essential AI Evaluation…</text>
-<text x="34" y="248" font-size="18" fill="#D8DEE9">文章把前沿实验室评估模型的方式拆成评分细则、LLM 裁判、RAG 指标等十个可</text>
-<text x="34" y="271" font-size="18" fill="#D8DEE9">操作概念，强调评估本身是一套需要设计的系统而非事后抽查。</text>
+<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">如何把多个模型拼接成一个更强的模型</text>
+<text x="34" y="248" font-size="18" fill="#D8DEE9">文章拆解了模型集成与拼接的多种组合方式，说明如何用多个弱模型的分工与投票</text>
+<text x="34" y="271" font-size="18" fill="#D8DEE9">换取单模型的稳定性提升。</text>
 <path d="M30 284H770" stroke="#4C566A"/>
 <text x="34" y="310" font-size="15" fill="#88C0D0">03 · 工程管理</text>
-<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">AI 提速正在耗尽工程团队的精力</text>
-<text x="34" y="360" font-size="18" fill="#D8DEE9">文章指出 AI 让交付变快后，团队得到的不是更多休息而是更多工作，速度红利被</text>
-<text x="34" y="383" font-size="18" fill="#D8DEE9">直接转化为更高的吞吐预期。</text>
+<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">AI 让工程师看起来比实际更资深</text>
+<text x="34" y="360" font-size="18" fill="#D8DEE9">文章指出 AI 工具让初级工程师能快速产出看似资深的代码与方案，传统以产出速</text>
+<text x="34" y="383" font-size="18" fill="#D8DEE9">度判断资历的评估方式因此失效。</text>
 <path d="M30 396H770" stroke="#4C566A"/>
 <text x="34" y="422" font-size="15" fill="#88C0D0">04 · 产品与 Agent</text>
-<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">Y Combinator 如何为 AI 重塑自己</text>
-<text x="34" y="472" font-size="18" fill="#D8DEE9">Jared Friedman 复盘 YC 的 AI 原生改造：AI 编程让创业公司在孵化期内就能</text>
-<text x="34" y="495" font-size="18" fill="#D8DEE9">做到 200 万美元 ARR，并判断下一个大市场是「为 Agent 而非为人构建产品」…</text>
+<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">Boris Cherny 谈 Claude Code：从 6 个月路线图到几乎全自动写码</text>
+<text x="34" y="472" font-size="18" fill="#D8DEE9">Claude Code 上线时 Claude 只写了 Anthropic 合并代码的低个位数百分比，十</text>
+<text x="34" y="495" font-size="18" fill="#D8DEE9">五个月后超过 80%，如今接近 100%，作者已一年多没手写代码。</text>
 </g></svg>
