@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-23 · 原文链接与文字版</summary>
+<summary>12-24 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://www.infoq.com/news/2026/12/ai-code-review">Anthropic 用结果驱动的策略扩展代码评审，回滚量减少三分之二</a> · Anthropic 在 PR 数量激增后构建了 Claude Approvals 策略引擎，按风险把变更路由给 0、1 或 2 名人工评审，并每日审计生产结果反哺策略。</li>
-<li><a href="https://blog.bytebytego.com/p/how-to-make-a-stronger-model-by-stitching">如何把多个模型拼接成一个更强的模型</a> · 文章拆解了模型集成与拼接的多种组合方式，说明如何用多个弱模型的分工与投票换取单模型的稳定性提升。</li>
-<li><a href="https://leaddev.com/ai/ai-makes-engineers-look-more-senior-than-they-are">AI 让工程师看起来比实际更资深</a> · 文章指出 AI 工具让初级工程师能快速产出看似资深的代码与方案，传统以产出速度判断资历的评估方式因此失效。</li>
-<li><a href="https://simonwillison.net/2026/Dec/23/boris-cherny">Boris Cherny 谈 Claude Code：从 6 个月路线图到几乎全自动写码</a> · Claude Code 上线时 Claude 只写了 Anthropic 合并代码的低个位数百分比，十五个月后超过 80%，如今接近 100%，作者已一年多没手写代码。</li>
+<li><a href="https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4">构建 Netflix 广告实时实体图</a> · Netflix 广告系统把 245 种实体类型、约 6500 万个实体实例组织成约 1 亿条关系的实时图，广告主→广告账户→campaign→line item 的层级全部挂在同一张图上。</li>
+<li><a href="https://martinfowler.com/fragments/2026-12-21.html">碎片笔记：12 月 21 日</a> · 作者用 F1 赛车类比 AI 速度：60–70 年代引擎马力暴涨但安全措施没跟上，导致事故频发，因此「能跑多快取决于刹车」。</li>
+<li><a href="https://leaddev.com/leadership/stop-squeezing-ai-into-your-old-job">别把 AI 硬塞进旧岗位</a> · 文章指出团队常把 AI 当作旧流程的加速器，结果只是把同样的工作做得更快，而不是重新定义岗位边界与交付方式。</li>
+<li><a href="https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why">微软如何救回 Copilot：上下文比更聪明的模型更重要</a> · Jacob Andreou 复盘 Copilot 的转折点：团队发现瓶颈不在模型智力，而在能否拿到用户工作场景中的上下文，于是把工程重心从换更强模型转向上下文获取与注入。</li>
 </ol>
 </details>
 
