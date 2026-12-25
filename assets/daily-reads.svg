@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
-<title id="title">每日四篇 · 2026-12-24</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
+<title id="title">每日四篇 · 2026-12-25</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
 <rect x="1" y="1" width="798" height="518" rx="12" fill="#2E3440" stroke="#4C566A"/>
 <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <g transform="translate(30 23)" fill="none" stroke="#88C0D0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 1v4m-3 0h6l5 5v6l-5 4h-6l-5-4v-6zM10 11v2m6-2v2m-4 3h2"/></g>
 <text x="62" y="42" font-size="20" font-weight="650" fill="#88C0D0">Daily Reads</text>
-<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-24</text>
+<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-25</text>
 <path d="M30 60H770" stroke="#4C566A"/>
 <text x="34" y="86" font-size="15" fill="#88C0D0">01 · 工程架构</text>
-<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">构建 Netflix 广告实时实体图</text>
-<text x="34" y="136" font-size="18" fill="#D8DEE9">Netflix 广告系统把 245 种实体类型、约 6500 万个实体实例组织成约 1 亿条关</text>
-<text x="34" y="159" font-size="18" fill="#D8DEE9">系的实时图，广告主→广告账户→campaign→line item 的层级全部挂在同一张图上。</text>
+<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">我们如何为 Cloudflare Realtime 构建 UDP 洪水防护</text>
+<text x="34" y="136" font-size="18" fill="#D8DEE9">2025 年一次流量突发导致事故后，团队没有依赖通用 DDoS 清洗，而是在边缘用</text>
+<text x="34" y="159" font-size="18" fill="#D8DEE9">eBPF socket filter 自建 UDP 抗 DoS 层，把过滤下沉到内核态以保住实时业…</text>
 <path d="M30 172H770" stroke="#4C566A"/>
 <text x="34" y="198" font-size="15" fill="#88C0D0">02 · 系统设计</text>
-<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">碎片笔记：12 月 21 日</text>
-<text x="34" y="248" font-size="18" fill="#D8DEE9">作者用 F1 赛车类比 AI 速度：60–70 年代引擎马力暴涨但安全措施没跟上，导致</text>
-<text x="34" y="271" font-size="18" fill="#D8DEE9">事故频发，因此「能跑多快取决于刹车」。</text>
+<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">数据库的几种形态，以及它们为何存在</text>
+<text x="34" y="248" font-size="18" fill="#D8DEE9">文章按数据访问模式而非厂商分类，解释关系型、KV、文档、列存、图等形态各自</text>
+<text x="34" y="271" font-size="18" fill="#D8DEE9">解决哪类查询与写入瓶颈，以及为什么没有一种形态能通吃。</text>
 <path d="M30 284H770" stroke="#4C566A"/>
 <text x="34" y="310" font-size="15" fill="#88C0D0">03 · 工程管理</text>
-<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">别把 AI 硬塞进旧岗位</text>
-<text x="34" y="360" font-size="18" fill="#D8DEE9">文章指出团队常把 AI 当作旧流程的加速器，结果只是把同样的工作做得更快，而</text>
-<text x="34" y="383" font-size="18" fill="#D8DEE9">不是重新定义岗位边界与交付方式。</text>
+<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">银行交付 AI 代码的速度已超过测试能力</text>
+<text x="34" y="360" font-size="18" fill="#D8DEE9">银行在 AI 辅助编码下代码产出提速，但测试与验证环节没有同步扩容，导致交付</text>
+<text x="34" y="383" font-size="18" fill="#D8DEE9">管线出现新的瓶颈与风险敞口。</text>
 <path d="M30 396H770" stroke="#4C566A"/>
 <text x="34" y="422" font-size="15" fill="#88C0D0">04 · 产品与 Agent</text>
-<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">微软如何救回 Copilot：上下文比更聪明的模型更重要</text>
-<text x="34" y="472" font-size="18" fill="#D8DEE9">Jacob Andreou 复盘 Copilot 的转折点：团队发现瓶颈不在模型智力，而在能否</text>
-<text x="34" y="495" font-size="18" fill="#D8DEE9">拿到用户工作场景中的上下文，于是把工程重心从换更强模型转向上下文获取与注…</text>
+<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">人类代码评审之死？</text>
+<text x="34" y="472" font-size="18" fill="#D8DEE9">Greptile 的客户在官方开放之前就主动给机器人授予了合并 PR 的权限，而构建</text>
+<text x="34" y="495" font-size="18" fill="#D8DEE9">者自己最清楚它会在哪些地方出错，这种信任与风险的错位正是 AI 评审产品的核…</text>
 </g></svg>

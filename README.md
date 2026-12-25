@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-24 · 原文链接与文字版</summary>
+<summary>12-25 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://netflixtechblog.com/building-a-real-time-ads-entity-graph-68e747e53371?source=rss----2615bd06b42e---4">构建 Netflix 广告实时实体图</a> · Netflix 广告系统把 245 种实体类型、约 6500 万个实体实例组织成约 1 亿条关系的实时图，广告主→广告账户→campaign→line item 的层级全部挂在同一张图上。</li>
-<li><a href="https://martinfowler.com/fragments/2026-12-21.html">碎片笔记：12 月 21 日</a> · 作者用 F1 赛车类比 AI 速度：60–70 年代引擎马力暴涨但安全措施没跟上，导致事故频发，因此「能跑多快取决于刹车」。</li>
-<li><a href="https://leaddev.com/leadership/stop-squeezing-ai-into-your-old-job">别把 AI 硬塞进旧岗位</a> · 文章指出团队常把 AI 当作旧流程的加速器，结果只是把同样的工作做得更快，而不是重新定义岗位边界与交付方式。</li>
-<li><a href="https://www.lennysnewsletter.com/p/how-microsoft-fixed-copilot-and-why">微软如何救回 Copilot：上下文比更聪明的模型更重要</a> · Jacob Andreou 复盘 Copilot 的转折点：团队发现瓶颈不在模型智力，而在能否拿到用户工作场景中的上下文，于是把工程重心从换更强模型转向上下文获取与注入。</li>
+<li><a href="https://blog.cloudflare.com/dos-protection-stun-turn">我们如何为 Cloudflare Realtime 构建 UDP 洪水防护</a> · 2025 年一次流量突发导致事故后，团队没有依赖通用 DDoS 清洗，而是在边缘用 eBPF socket filter 自建 UDP 抗 DoS 层，把过滤下沉到内核态以保住实时业务的延迟预算。</li>
+<li><a href="https://blog.bytebytego.com/p/the-different-database-shapes-and">数据库的几种形态，以及它们为何存在</a> · 文章按数据访问模式而非厂商分类，解释关系型、KV、文档、列存、图等形态各自解决哪类查询与写入瓶颈，以及为什么没有一种形态能通吃。</li>
+<li><a href="https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it">银行交付 AI 代码的速度已超过测试能力</a> · 银行在 AI 辅助编码下代码产出提速，但测试与验证环节没有同步扩容，导致交付管线出现新的瓶颈与风险敞口。</li>
+<li><a href="https://latent.space/p/greptile">人类代码评审之死？</a> · Greptile 的客户在官方开放之前就主动给机器人授予了合并 PR 的权限，而构建者自己最清楚它会在哪些地方出错，这种信任与风险的错位正是 AI 评审产品的核心张力。</li>
 </ol>
 </details>
 
