@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-25 · 原文链接与文字版</summary>
+<summary>12-29 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://blog.cloudflare.com/dos-protection-stun-turn">我们如何为 Cloudflare Realtime 构建 UDP 洪水防护</a> · 2025 年一次流量突发导致事故后，团队没有依赖通用 DDoS 清洗，而是在边缘用 eBPF socket filter 自建 UDP 抗 DoS 层，把过滤下沉到内核态以保住实时业务的延迟预算。</li>
-<li><a href="https://blog.bytebytego.com/p/the-different-database-shapes-and">数据库的几种形态，以及它们为何存在</a> · 文章按数据访问模式而非厂商分类，解释关系型、KV、文档、列存、图等形态各自解决哪类查询与写入瓶颈，以及为什么没有一种形态能通吃。</li>
-<li><a href="https://leaddev.com/ai/banks-are-shipping-ai-code-faster-than-they-can-test-it">银行交付 AI 代码的速度已超过测试能力</a> · 银行在 AI 辅助编码下代码产出提速，但测试与验证环节没有同步扩容，导致交付管线出现新的瓶颈与风险敞口。</li>
-<li><a href="https://latent.space/p/greptile">人类代码评审之死？</a> · Greptile 的客户在官方开放之前就主动给机器人授予了合并 PR 的权限，而构建者自己最清楚它会在哪些地方出错，这种信任与风险的错位正是 AI 评审产品的核心张力。</li>
+<li><a href="https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4">从九小时到一小时：Netflix 如何重构其片库机器学习平台</a> · Netflix 复盘发现，片库 ML 流水线的大部分时间都花在等待上，于是重构了为每部新片生成 artwork、clip、synopsis 与 tags、分级等资产的调度与执行路径，把端到端耗时从九小时压到一小时。</li>
+<li><a href="https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more">Meta 的 Andromeda 如何每秒评估十亿级广告</a> · 文章拆解 Andromeda 如何在每秒十亿级广告候选上完成评估，重点在于把召回与排序的算力预算、模型分层和硬件约束放在同一张架构图里权衡。</li>
+<li><a href="https://simonwillison.net/2026/Dec/27/hn-51072289">你无法强迫人们修东西：Colin Percival 访谈</a> · Simon Willison 指出，自从重度使用 coding agent 后，他对技术债的容忍度大幅下降：过去积累技术债是用短期速度换长期偿还，如今修复成本骤降，继续欠债已不再划算。</li>
+<li><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings">结束与开始</a> · Armin Ronacher 的年终复盘梳理了 agentic engineering 的现状与下一步缺口，并警告：主动退出这场变革的人，恰恰是最需要参与引导方向的那批资深工程师。</li>
 </ol>
 </details>
 
