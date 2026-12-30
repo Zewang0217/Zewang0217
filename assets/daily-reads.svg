@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
-<title id="title">每日四篇 · 2026-12-29</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
+<title id="title">每日四篇 · 2026-12-30</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
 <rect x="1" y="1" width="798" height="518" rx="12" fill="#2E3440" stroke="#4C566A"/>
 <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <g transform="translate(30 23)" fill="none" stroke="#88C0D0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 1v4m-3 0h6l5 5v6l-5 4h-6l-5-4v-6zM10 11v2m6-2v2m-4 3h2"/></g>
 <text x="62" y="42" font-size="20" font-weight="650" fill="#88C0D0">Daily Reads</text>
-<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-29</text>
+<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-30</text>
 <path d="M30 60H770" stroke="#4C566A"/>
 <text x="34" y="86" font-size="15" fill="#88C0D0">01 · 工程架构</text>
-<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">从九小时到一小时：Netflix 如何重构其片库机器学习平台</text>
-<text x="34" y="136" font-size="18" fill="#D8DEE9">Netflix 复盘发现，片库 ML 流水线的大部分时间都花在等待上，于是重构了为每</text>
-<text x="34" y="159" font-size="18" fill="#D8DEE9">部新片生成 artwork、clip、synopsis 与 tags、分级等资产的调度与执行路径…</text>
+<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">Uber 用生产流量自动化演练区域故障切换</text>
+<text x="34" y="136" font-size="18" fill="#D8DEE9">Uber 不再依赖一年一度的大规模灾备演练或模拟负载，而是用真实生产流量持续</text>
+<text x="34" y="159" font-size="18" fill="#D8DEE9">验证服务能否扛住区域级故障切换。</text>
 <path d="M30 172H770" stroke="#4C566A"/>
 <text x="34" y="198" font-size="15" fill="#88C0D0">02 · 系统设计</text>
-<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">Meta 的 Andromeda 如何每秒评估十亿级广告</text>
-<text x="34" y="248" font-size="18" fill="#D8DEE9">文章拆解 Andromeda 如何在每秒十亿级广告候选上完成评估，重点在于把召回与</text>
-<text x="34" y="271" font-size="18" fill="#D8DEE9">排序的算力预算、模型分层和硬件约束放在同一张架构图里权衡。</text>
+<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">API 设计深度拆解</text>
+<text x="34" y="248" font-size="18" fill="#D8DEE9">文章用 27 分钟系统拆解 API 设计的核心取舍：资源建模、版本演进、错误语义</text>
+<text x="34" y="271" font-size="18" fill="#D8DEE9">与幂等性如何共同决定接口的长期可维护性。</text>
 <path d="M30 284H770" stroke="#4C566A"/>
 <text x="34" y="310" font-size="15" fill="#88C0D0">03 · 工程管理</text>
-<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">你无法强迫人们修东西：Colin Percival 访谈</text>
-<text x="34" y="360" font-size="18" fill="#D8DEE9">Simon Willison 指出，自从重度使用 coding agent 后，他对技术债的容忍度大</text>
-<text x="34" y="383" font-size="18" fill="#D8DEE9">幅下降：过去积累技术债是用短期速度换长期偿还，如今修复成本骤降，继续欠债…</text>
+<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">我的显示器布局</text>
+<text x="34" y="360" font-size="18" fill="#D8DEE9">作者坚持不堆叠窗口、默认铺满可见像素，用双屏 80% 工作区加固定布局来对抗上</text>
+<text x="34" y="383" font-size="18" fill="#D8DEE9">下文丢失。</text>
 <path d="M30 396H770" stroke="#4C566A"/>
 <text x="34" y="422" font-size="15" fill="#88C0D0">04 · 产品与 Agent</text>
-<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">结束与开始</text>
-<text x="34" y="472" font-size="18" fill="#D8DEE9">Armin Ronacher 的年终复盘梳理了 agentic engineering 的现状与下一步缺口，</text>
-<text x="34" y="495" font-size="18" fill="#D8DEE9">并警告：主动退出这场变革的人，恰恰是最需要参与引导方向的那批资深工程师。</text>
+<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">Datasette 视频降临节日历复盘</text>
+<text x="34" y="472" font-size="18" fill="#D8DEE9">Simon Willison 在 12 月 1 日至 25 日每天发一条短视频，演示 2026 年</text>
+<text x="34" y="495" font-size="18" fill="#D8DEE9">Datasette 生态新增的一个功能，其中 22 条由他本人录制、3 条由 Alex Garcia…</text>
 </g></svg>

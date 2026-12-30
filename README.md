@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-29 · 原文链接与文字版</summary>
+<summary>12-30 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://netflixtechblog.com/from-nine-hours-to-one-rethinking-how-netflix-runs-machine-learning-on-its-catalog-3c697eeed4e4?source=rss----2615bd06b42e---4">从九小时到一小时：Netflix 如何重构其片库机器学习平台</a> · Netflix 复盘发现，片库 ML 流水线的大部分时间都花在等待上，于是重构了为每部新片生成 artwork、clip、synopsis 与 tags、分级等资产的调度与执行路径，把端到端耗时从九小时压到一小时。</li>
-<li><a href="https://blog.bytebytego.com/p/how-metas-andromeda-evaluates-more">Meta 的 Andromeda 如何每秒评估十亿级广告</a> · 文章拆解 Andromeda 如何在每秒十亿级广告候选上完成评估，重点在于把召回与排序的算力预算、模型分层和硬件约束放在同一张架构图里权衡。</li>
-<li><a href="https://simonwillison.net/2026/Dec/27/hn-51072289">你无法强迫人们修东西：Colin Percival 访谈</a> · Simon Willison 指出，自从重度使用 coding agent 后，他对技术债的容忍度大幅下降：过去积累技术债是用短期速度换长期偿还，如今修复成本骤降，继续欠债已不再划算。</li>
-<li><a href="https://simonwillison.net/2026/Dec/27/endings-and-beginnings">结束与开始</a> · Armin Ronacher 的年终复盘梳理了 agentic engineering 的现状与下一步缺口，并警告：主动退出这场变革的人，恰恰是最需要参与引导方向的那批资深工程师。</li>
+<li><a href="https://www.infoq.com/news/2026/12/uber-failover-testing">Uber 用生产流量自动化演练区域故障切换</a> · Uber 不再依赖一年一度的大规模灾备演练或模拟负载，而是用真实生产流量持续验证服务能否扛住区域级故障切换。</li>
+<li><a href="https://newsletter.systemdesign.one/p/api-design-principles">API 设计深度拆解</a> · 文章用 27 分钟系统拆解 API 设计的核心取舍：资源建模、版本演进、错误语义与幂等性如何共同决定接口的长期可维护性。</li>
+<li><a href="https://randsinrepose.com/archives/the-display-setup">我的显示器布局</a> · 作者坚持不堆叠窗口、默认铺满可见像素，用双屏 80% 工作区加固定布局来对抗上下文丢失。</li>
+<li><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective">Datasette 视频降临节日历复盘</a> · Simon Willison 在 12 月 1 日至 25 日每天发一条短视频，演示 2026 年 Datasette 生态新增的一个功能，其中 22 条由他本人录制、3 条由 Alex Garcia 完成。</li>
 </ol>
 </details>
 
