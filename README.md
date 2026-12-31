@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-30 · 原文链接与文字版</summary>
+<summary>12-31 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://www.infoq.com/news/2026/12/uber-failover-testing">Uber 用生产流量自动化演练区域故障切换</a> · Uber 不再依赖一年一度的大规模灾备演练或模拟负载，而是用真实生产流量持续验证服务能否扛住区域级故障切换。</li>
-<li><a href="https://newsletter.systemdesign.one/p/api-design-principles">API 设计深度拆解</a> · 文章用 27 分钟系统拆解 API 设计的核心取舍：资源建模、版本演进、错误语义与幂等性如何共同决定接口的长期可维护性。</li>
-<li><a href="https://randsinrepose.com/archives/the-display-setup">我的显示器布局</a> · 作者坚持不堆叠窗口、默认铺满可见像素，用双屏 80% 工作区加固定布局来对抗上下文丢失。</li>
-<li><a href="https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective">Datasette 视频降临节日历复盘</a> · Simon Willison 在 12 月 1 日至 25 日每天发一条短视频，演示 2026 年 Datasette 生态新增的一个功能，其中 22 条由他本人录制、3 条由 Alex Garcia 完成。</li>
+<li><a href="https://www.infoq.com/news/2026/12/uber-data-lake-migration">Uber 不停机将 750PB 数据湖迁上云</a> · Uber 用三年把 750PB 的本地 Hadoop 数据湖迁到 GCP，全程生产不中断，关键做法是让数据湖长期以本地与云并存的混合形态运行，而不是一次性割接。</li>
+<li><a href="https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to">DoorDash 如何用 Transformer 决定首页先展示哪家店</a> · DoorDash 为首页店铺排序构建了首个 Transformer 模型，把候选店铺序列与用户上下文一起建模，替代传统逐条打分再排序的两段式流程。</li>
+<li><a href="https://randsinrepose.com/archives/the-software-setup">我的软件工作台</a> · 作者把 90% 的工作放在桌面端完成，手机和平板只用于消费内容，并用标签而非单一扁平列表来组织写作素材，以支撑从文章到书籍的长期积累。</li>
+<li><a href="https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure">AI Agent 如何重塑医疗账单与保险博弈</a> · General Catalyst 收购一家 5.15 亿美元规模的医院系统作为 Agent 试验场，让 AI 接管医疗账单处理，而保险公司则用自家 Agent 反向对抗。</li>
 </ol>
 </details>
 
