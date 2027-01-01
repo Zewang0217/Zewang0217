@@ -1,28 +1,28 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="520" viewBox="0 0 800 520" role="img" aria-labelledby="title desc">
-<title id="title">每日四篇 · 2026-12-31</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
+<title id="title">每日四篇 · 2027-01-01</title><desc id="desc">四篇文章的标题和简介。原文链接见 README 的文章列表。</desc>
 <rect x="1" y="1" width="798" height="518" rx="12" fill="#2E3440" stroke="#4C566A"/>
 <g font-family="system-ui, PingFang SC, Microsoft YaHei, Noto Sans CJK SC, sans-serif">
 <g transform="translate(30 23)" fill="none" stroke="#88C0D0" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 1v4m-3 0h6l5 5v6l-5 4h-6l-5-4v-6zM10 11v2m6-2v2m-4 3h2"/></g>
 <text x="62" y="42" font-size="20" font-weight="650" fill="#88C0D0">Daily Reads</text>
-<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2026-12-31</text>
+<text x="766" y="42" text-anchor="end" font-size="18" fill="#D8DEE9">2027-01-01</text>
 <path d="M30 60H770" stroke="#4C566A"/>
 <text x="34" y="86" font-size="15" fill="#88C0D0">01 · 工程架构</text>
-<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">Uber 不停机将 750PB 数据湖迁上云</text>
-<text x="34" y="136" font-size="18" fill="#D8DEE9">Uber 用三年把 750PB 的本地 Hadoop 数据湖迁到 GCP，全程生产不中断，关键</text>
-<text x="34" y="159" font-size="18" fill="#D8DEE9">做法是让数据湖长期以本地与云并存的混合形态运行，而不是一次性割接。</text>
+<text x="34" y="112" font-size="22" font-weight="650" fill="#ECEFF4">重构 GitHub 的 DNS：打造更简单、更有韧性的技术栈</text>
+<text x="34" y="136" font-size="18" fill="#D8DEE9">GitHub 内部 DNS 查询失败时，根因可能藏在解析器、权威服务器或记录同步系</text>
+<text x="34" y="159" font-size="18" fill="#D8DEE9">统三处，排查链路长且难以定位。</text>
 <path d="M30 172H770" stroke="#4C566A"/>
 <text x="34" y="198" font-size="15" fill="#88C0D0">02 · 系统设计</text>
-<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">DoorDash 如何用 Transformer 决定首页先展示哪家店</text>
-<text x="34" y="248" font-size="18" fill="#D8DEE9">DoorDash 为首页店铺排序构建了首个 Transformer 模型，把候选店铺序列与用户</text>
-<text x="34" y="271" font-size="18" fill="#D8DEE9">上下文一起建模，替代传统逐条打分再排序的两段式流程。</text>
+<text x="34" y="224" font-size="22" font-weight="650" fill="#ECEFF4">互联网的隐形基础设施</text>
+<text x="34" y="248" font-size="18" fill="#D8DEE9">文章拆解了日常网络请求背后被忽略的隐藏层，从物理链路到协议栈逐层说明数据</text>
+<text x="34" y="271" font-size="18" fill="#D8DEE9">如何真正抵达对端。</text>
 <path d="M30 284H770" stroke="#4C566A"/>
 <text x="34" y="310" font-size="15" fill="#88C0D0">03 · 工程管理</text>
-<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">我的软件工作台</text>
-<text x="34" y="360" font-size="18" fill="#D8DEE9">作者把 90% 的工作放在桌面端完成，手机和平板只用于消费内容，并用标签而非单</text>
-<text x="34" y="383" font-size="18" fill="#D8DEE9">一扁平列表来组织写作素材，以支撑从文章到书籍的长期积累。</text>
+<text x="34" y="336" font-size="22" font-weight="650" fill="#ECEFF4">2026 年度回顾（2026 in review.）</text>
+<text x="34" y="360" font-size="18" fill="#D8DEE9">Will Larson 称这是他职业生涯中最混乱的一年，却学到了过去三四年才能积累的</text>
+<text x="34" y="383" font-size="18" fill="#D8DEE9">经验量。</text>
 <path d="M30 396H770" stroke="#4C566A"/>
 <text x="34" y="422" font-size="15" fill="#88C0D0">04 · 产品与 Agent</text>
-<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">AI Agent 如何重塑医疗账单与保险博弈</text>
-<text x="34" y="472" font-size="18" fill="#D8DEE9">General Catalyst 收购一家 5.15 亿美元规模的医院系统作为 Agent 试验场，让</text>
-<text x="34" y="495" font-size="18" fill="#D8DEE9">AI 接管医疗账单处理，而保险公司则用自家 Agent 反向对抗。</text>
+<text x="34" y="448" font-size="22" font-weight="650" fill="#ECEFF4">unkernel：编译到 WebAssembly 的真实 Linux 内核</text>
+<text x="34" y="472" font-size="18" fill="#D8DEE9">unkernel 把真实 Linux 内核编译成 WebAssembly，与 v86 模拟整台计算机不同</text>
+<text x="34" y="495" font-size="18" fill="#D8DEE9">，它直接处理系统调用，因此更小更快。</text>
 </g></svg>

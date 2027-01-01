@@ -17,12 +17,12 @@
 
 <!-- READING_START -->
 <details>
-<summary>12-31 · 原文链接与文字版</summary>
+<summary>01-01 · 原文链接与文字版</summary>
 <ol>
-<li><a href="https://www.infoq.com/news/2026/12/uber-data-lake-migration">Uber 不停机将 750PB 数据湖迁上云</a> · Uber 用三年把 750PB 的本地 Hadoop 数据湖迁到 GCP，全程生产不中断，关键做法是让数据湖长期以本地与云并存的混合形态运行，而不是一次性割接。</li>
-<li><a href="https://blog.bytebytego.com/p/how-doordash-uses-a-transformer-to">DoorDash 如何用 Transformer 决定首页先展示哪家店</a> · DoorDash 为首页店铺排序构建了首个 Transformer 模型，把候选店铺序列与用户上下文一起建模，替代传统逐条打分再排序的两段式流程。</li>
-<li><a href="https://randsinrepose.com/archives/the-software-setup">我的软件工作台</a> · 作者把 90% 的工作放在桌面端完成，手机和平板只用于消费内容，并用标签而非单一扁平列表来组织写作素材，以支撑从文章到书籍的长期积累。</li>
-<li><a href="https://latent.space/p/how-ai-agents-are-transforming-healthcare-dhruv-parthasarathy-commure">AI Agent 如何重塑医疗账单与保险博弈</a> · General Catalyst 收购一家 5.15 亿美元规模的医院系统作为 Agent 试验场，让 AI 接管医疗账单处理，而保险公司则用自家 Agent 反向对抗。</li>
+<li><a href="https://blog.github.com/engineering/architecture-optimization/re-architecting-githubs-dns-building-a-simpler-more-resilient-stack">重构 GitHub 的 DNS：打造更简单、更有韧性的技术栈</a> · GitHub 内部 DNS 查询失败时，根因可能藏在解析器、权威服务器或记录同步系统三处，排查链路长且难以定位。</li>
+<li><a href="https://blog.bytebytego.com/p/the-hidden-infrastructure-of-the">互联网的隐形基础设施</a> · 文章拆解了日常网络请求背后被忽略的隐藏层，从物理链路到协议栈逐层说明数据如何真正抵达对端。</li>
+<li><a href="https://lethain.com/2026-in-review">2026 年度回顾（2026 in review.）</a> · Will Larson 称这是他职业生涯中最混乱的一年，却学到了过去三四年才能积累的经验量。</li>
+<li><a href="https://simonwillison.net/2026/Dec/31/unkernel">unkernel：编译到 WebAssembly 的真实 Linux 内核</a> · unkernel 把真实 Linux 内核编译成 WebAssembly，与 v86 模拟整台计算机不同，它直接处理系统调用，因此更小更快。</li>
 </ol>
 </details>
 
